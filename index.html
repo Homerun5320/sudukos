@@ -35,7 +35,6 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 .c.r8{border-right:0}.c.b8{border-bottom:0}
 .c.g{font-weight:700}
 .c.u{font-weight:400}
-.c.same{box-shadow:inset 0 0 0 1px var(--ink)}
 .c.sel{box-shadow:inset 0 0 0 2px var(--ink);z-index:1}
 .n{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:.34em;font-weight:700}
 .n i{font-style:normal;display:flex;align-items:center;justify-content:center}
@@ -157,7 +156,7 @@ function render(){
   const r=Math.floor(i/9),c=i%9,v=g.v[i];
   let cls="c r"+c+" b"+r;
   if(v)cls+=" d"+v+(given(i)?" g":" u");
-  if(sel>=0&&!g.done){if(i===sel)cls+=" sel";else if(sv&&v===sv)cls+=" same"}
+  if(sel>=0&&!g.done){if(i===sel)cls+=" sel"}
   el.className=cls;
   if(v)el.textContent=v;
   else if(g.m[i]){let h="<div class=n>";for(let n=1;n<=9;n++)h+=((g.m[i]>>n)&1?"<i class=d"+n+">"+n+"</i>":"<i></i>");el.innerHTML=h+"</div>"}
