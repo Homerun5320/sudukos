@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="NIO">
+<meta name="apple-mobile-web-app-title" content="Joels sudoku">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="fonts/azeret-mono.woff2" as="font" type="font/woff2" crossorigin>
-<title>NIO – Sudoku</title>
+<title>Joels sudoku</title>
 <style>
 @font-face{font-family:"Azeret Mono";src:url(fonts/azeret-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--bg:#fff;--ink:#000;--mono:"Azeret Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 #app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;border-bottom:1px solid var(--ink)}
-.logo{display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:22px;letter-spacing:-.04em;border-right:1px solid var(--ink)}
+.logo{display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:16px;line-height:1.1;letter-spacing:-.03em;border-right:1px solid var(--ink)}
 #open{display:grid;grid-template-columns:1fr 52px;grid-template-rows:1fr auto auto 1fr;column-gap:0;text-align:left;font-weight:600;font-size:15px;letter-spacing:-.01em;border-right:1px solid var(--ink);padding-left:14px}
 #open #infoA{grid-column:1;grid-row:2;align-self:end}
 #open small{grid-column:1;grid-row:3;align-self:start;margin-top:3px;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
@@ -90,7 +90,7 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 <body>
 <div id="app">
  <header>
-  <div class="logo" aria-label="NIO">NIO</div>
+  <div class="logo" aria-label="Joels sudoku">Joels<br>sudoku</div>
   <button id="open" aria-label="Öppna samlingen"><span id="infoA"></span><small id="infoB"></small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg></button>
   <div id="timer">00:00</div>
  </header>
