@@ -171,7 +171,7 @@ function render(){
  drawTile(S.cur);
  $("#cProg").textContent=S.g.filter(x=>x.done).length+" av "+P.length+" klara";
  $("#bNote").classList.toggle("on",note);
- $("#tip").textContent=(tipCell>=0&&tipCell===sel)?tipText:"Kör du fast? Tryck på Tips.";
+ $("#tip").textContent=(tipCell>=0&&tipCell===sel)?tipText:"";
  $("#infoA").textContent=PZ().n+" "+String(S.cur+1).padStart(2,"0");
  $("#infoB").textContent=PZ().c+" siffror";
  $("#timer").textContent=fmt(g.t);
