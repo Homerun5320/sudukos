@@ -23,10 +23,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;border-bottom:1px solid var(--ink)}
 .logo{display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:22px;letter-spacing:-.04em;border-right:1px solid var(--ink)}
-#open{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:500;font-size:14px;border-right:1px solid var(--ink);position:relative}
-#open small{font-size:10px;font-weight:500;letter-spacing:.02em}
-#open svg{position:absolute;right:10px;top:50%;margin-top:-8px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
-#timer{display:flex;align-items:center;padding:0 14px;font-variant-numeric:tabular-nums;font-weight:500;font-size:18px}
+#open{display:grid;grid-template-columns:1fr 52px;grid-template-rows:1fr auto auto 1fr;column-gap:0;text-align:left;font-weight:600;font-size:15px;letter-spacing:-.01em;border-right:1px solid var(--ink);padding-left:14px}
+#open #infoA{grid-column:1;grid-row:2;align-self:end}
+#open small{grid-column:1;grid-row:3;align-self:start;margin-top:3px;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+#open svg{grid-column:2;grid-row:1/5;width:52px;height:100%;box-sizing:border-box;padding:17px;border-left:1px solid var(--ink);fill:none;stroke:currentColor;stroke-width:1.2}
+#timer{display:flex;align-items:center;justify-content:center;min-width:84px;padding:0 14px;font-variant-numeric:tabular-nums;font-weight:500;font-size:18px}
 #boardwrap{flex:none;display:flex;justify-content:center}
 #board{--s:min(100vw,calc(100dvh - 290px));width:var(--s);height:var(--s);min-width:min(100vw,300px);display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);font-size:calc(var(--s)/9*.56)}
 .c{position:relative;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:500;line-height:1;font-family:var(--mono);background:var(--bg);color:var(--ink)}
