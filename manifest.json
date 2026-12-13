@@ -1,1 +1,1 @@
-{"name":"NIO Sudoku","short_name":"NIO","start_url":"./","scope":"./","display":"standalone","background_color":"#0b0b0b","theme_color":"#ff4a1c","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"NIO Sudoku","short_name":"NIO","start_url":"./","scope":"./","display":"standalone","background_color":"#101114","theme_color":"#101114","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
