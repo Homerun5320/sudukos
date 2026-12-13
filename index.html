@@ -28,7 +28,7 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 #open svg{position:absolute;right:10px;top:50%;margin-top:-8px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
 #timer{display:flex;align-items:center;padding:0 14px;font-variant-numeric:tabular-nums;font-weight:500;font-size:18px}
 #boardwrap{flex:none;display:flex;justify-content:center}
-#board{--s:min(100vw,calc(100dvh - 330px));width:var(--s);height:var(--s);min-width:min(100vw,300px);display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);font-size:calc(var(--s)/9*.56)}
+#board{--s:min(100vw,calc(100dvh - 340px));width:var(--s);height:var(--s);min-width:min(100vw,300px);display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);font-size:calc(var(--s)/9*.56)}
 .c{position:relative;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:500;line-height:1;font-family:var(--mono);background:var(--bg);color:var(--ink)}
 .c.r2,.c.r5{border-right:2px solid var(--ink)}
 .c.b2,.c.b5{border-bottom:2px solid var(--ink)}
@@ -41,15 +41,14 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 .n i{font-style:normal;display:flex;align-items:center;justify-content:center}
 #board.won .c{color:transparent;background-color:var(--bg);background-image:var(--pat);background-size:var(--sz,auto);border-color:transparent;box-shadow:none}
 #side{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--ink)}
-#pad{flex:none;height:84px;display:grid;grid-template-columns:repeat(9,1fr)}
-#pad button{display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);border-right:1px solid var(--ink)}
-#pad button:last-child{border-right:0}
+#pad{flex:none;margin:14px 14px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#pad button{display:flex;align-items:center;justify-content:center;height:clamp(60px,9.5dvh,78px);background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:10px}
+#pad button.er b{font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 #pad button:active{background:var(--ink);color:var(--bg)}
-#pad b{font-size:clamp(22px,7vw,38px);font-weight:500;line-height:1}
-#tools{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
-#tip{flex:1;padding:16px 14px;font-size:15px;line-height:1.5;border-top:1px solid var(--ink)}
-#tools button{font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:16px 0;border-right:1px solid var(--ink)}
-#tools button:last-child{border-right:0}
+#pad b{font-size:clamp(30px,9vw,44px);font-weight:500;line-height:1}
+#tools{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 14px 0}
+#tip{flex:1;padding:16px 14px;font-size:15px;line-height:1.5}
+#tools button{font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:18px 0;border:1px solid var(--ink);border-radius:10px}
 #tools button.on,#tools button:active{background:var(--ink);color:var(--bg)}
 #win{display:none;flex:1;flex-direction:column;justify-content:space-between;min-height:0}
 #win h1{padding:14px 14px 0;font-size:clamp(60px,24vw,170px);line-height:.9;font-weight:500;letter-spacing:-.06em}
@@ -77,13 +76,12 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
  #boardwrap{grid-column:1;grid-row:2;align-items:flex-start}
  #board{--s:min(calc(100dvh - 52px),62vw)}
  #side{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--ink);overflow:auto}
- #pad{height:110px}
  #coll{position:static;display:flex;overflow:visible;padding:0;border-top:1px solid var(--ink)}
  #coll .top{position:static}
  #close,#open svg{display:none}
  #win{flex:none;min-height:200px}
 }
-@media(max-height:700px) and (max-width:899px){#board{--s:min(100vw,calc(100dvh - 270px))}#tools button{padding:10px 0}}
+@media(max-height:700px) and (max-width:899px){#pad button{height:52px}#tools button{padding:12px 0}#tip{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -124,6 +122,8 @@ const board=$("#board");
 for(let i=0;i<81;i++){const b=document.createElement("button");const r=Math.floor(i/9),c=i%9;b.className="c r"+c+" b"+r;b.setAttribute("aria-label","Rad "+(r+1)+", kolumn "+(c+1));b.addEventListener("pointerdown",e=>{e.preventDefault();sel=i;render()});board.appendChild(b)}
 const pad=$("#pad");
 for(let n=1;n<=9;n++){const b=document.createElement("button");b.className="d"+n;b.dataset.n=n;b.setAttribute("aria-label","Siffra "+n);b.innerHTML="<b>"+n+"</b>";b.addEventListener("pointerdown",e=>{e.preventDefault();put(n)});pad.appendChild(b)}
+{const b=document.createElement("button");b.className="er";b.setAttribute("aria-label","Radera");b.innerHTML="<b>Radera</b>";b.addEventListener("pointerdown",e=>{e.preventDefault();erase()});pad.appendChild(b)}
+function erase(){const g=G();if(sel<0||given(sel)||g.done)return;g.h.push([sel,g.v[sel],g.m[sel]]);g.v[sel]=0;g.m[sel]=0;tipCell=-1;render();save()}
 
 // samling
 const LV=[...new Set(P.map(p=>p.n))];
