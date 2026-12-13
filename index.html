@@ -35,26 +35,19 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 .c.r8{border-right:0}.c.b8{border-bottom:0}
 .c.g{font-weight:700}
 .c.u{font-weight:400}
-.c.peer{background-image:radial-gradient(circle,var(--ink) 0 8%,transparent 12%);background-size:7px 7px}
 .c.same{box-shadow:inset 0 0 0 1px var(--ink)}
 .c.sel{box-shadow:inset 0 0 0 2px var(--ink);z-index:1}
-.c.bad::before{content:"";position:absolute;inset:2px;background:repeating-linear-gradient(135deg,transparent 0 5px,var(--ink) 5px 6px)}
-.c.bad{z-index:0}.c.bad{isolation:isolate}
-.c.wrong{box-shadow:inset 0 0 0 2px var(--ink);background-image:repeating-linear-gradient(45deg,transparent 0 5px,var(--ink) 5px 6px)}
 .n{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:.34em;font-weight:700}
 .n i{font-style:normal;display:flex;align-items:center;justify-content:center}
 #board.won .c{color:transparent;background-color:var(--bg);background-image:var(--pat);background-size:var(--sz,auto);border-color:transparent;box-shadow:none}
 #side{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--ink)}
-#pad{flex:1;min-height:84px;display:grid;grid-template-columns:repeat(9,1fr)}
-#pad button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px;background:var(--bg);color:var(--ink);border-right:1px solid var(--ink)}
+#pad{flex:none;height:84px;display:grid;grid-template-columns:repeat(9,1fr)}
+#pad button{display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);border-right:1px solid var(--ink)}
 #pad button:last-child{border-right:0}
 #pad button:active{background:var(--ink);color:var(--bg)}
 #pad b{font-size:clamp(22px,7vw,38px);font-weight:500;line-height:1}
-#pad .trk{flex:1;width:3px;margin:8px 0;border-left:1px dotted currentColor;position:relative;overflow:hidden}
-#pad .trk i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p)*100%);background:currentColor;transition:height .25s cubic-bezier(.2,.9,.2,1)}
-#pad small{font-size:12px;font-weight:500;min-height:12px;line-height:1}
-#pad button.full b{text-decoration:line-through;text-decoration-thickness:1px}
-#tools{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+#tools{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+#tip{flex:1;padding:16px 14px;font-size:15px;line-height:1.5;border-top:1px solid var(--ink)}
 #tools button{font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:16px 0;border-right:1px solid var(--ink)}
 #tools button:last-child{border-right:0}
 #tools button.on,#tools button:active{background:var(--ink);color:var(--bg)}
@@ -64,7 +57,7 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 #win .row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
 #win .row button{padding:18px 0;font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 #win .row button+button{border-left:1px solid var(--ink)}
-#app.won #pad,#app.won #tools{display:none}
+#app.won #pad,#app.won #tools,#app.won #tip{display:none}
 #app.won #win{display:flex}
 #coll{position:fixed;inset:0;z-index:5;background:var(--bg);display:none;flex-direction:column;overflow:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #coll.open{display:flex}
@@ -84,7 +77,7 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
  #boardwrap{grid-column:1;grid-row:2;align-items:flex-start}
  #board{--s:min(calc(100dvh - 52px),62vw)}
  #side{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--ink);overflow:auto}
- #pad{flex:none;height:170px}
+ #pad{height:110px}
  #coll{position:static;display:flex;overflow:visible;padding:0;border-top:1px solid var(--ink)}
  #coll .top{position:static}
  #close,#open svg{display:none}
@@ -104,7 +97,8 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
  <div id="boardwrap"><div id="board"></div></div>
  <div id="side">
   <div id="pad"></div>
-  <div id="tools"><button id="bNote">Anteckn.</button><button id="bUndo">Ångra</button><button id="bHint">Tips</button><button id="bCheck">Kolla</button></div>
+  <div id="tools"><button id="bNote">Anteckn.</button><button id="bUndo">Ångra</button><button id="bHint">Tips</button></div>
+  <div id="tip"></div>
   <div id="win"><div><h1>KLAR</h1><p id="wTime"></p></div><div class="row"><button id="wAgain">Spela om</button><button id="wNext">Nästa</button></div></div>
   <section id="coll" aria-label="Samling"><div class="top"><div>Samling<small id="cProg"></small></div><button id="close">Stäng</button></div><div id="cBody"></div></section>
  </div>
@@ -120,7 +114,7 @@ if(!S||!S.g)S={cur:0,g:P.map(fresh)};
 else while(S.g.length<P.length)S.g.push(fresh(P[S.g.length]));
 if(S.cur>=P.length)S.cur=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let sel=-1,note=false,checking=false;
+let sel=-1,note=false,tipCell=-1,tipText="";
 const G=()=>S.g[S.cur],PZ=()=>P[S.cur];
 const given=i=>PZ().p[i]!=="0";
 const fmt=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
@@ -129,13 +123,13 @@ const HUE=[15,55,95,135,170,215,265,310,350];
 const board=$("#board");
 for(let i=0;i<81;i++){const b=document.createElement("button");const r=Math.floor(i/9),c=i%9;b.className="c r"+c+" b"+r;b.setAttribute("aria-label","Rad "+(r+1)+", kolumn "+(c+1));b.addEventListener("pointerdown",e=>{e.preventDefault();sel=i;render()});board.appendChild(b)}
 const pad=$("#pad");
-for(let n=1;n<=9;n++){const b=document.createElement("button");b.className="d"+n;b.dataset.n=n;b.setAttribute("aria-label","Siffra "+n);b.innerHTML="<b>"+n+"</b><span class=trk><i></i></span><small></small>";b.addEventListener("pointerdown",e=>{e.preventDefault();put(n)});pad.appendChild(b)}
+for(let n=1;n<=9;n++){const b=document.createElement("button");b.className="d"+n;b.dataset.n=n;b.setAttribute("aria-label","Siffra "+n);b.innerHTML="<b>"+n+"</b>";b.addEventListener("pointerdown",e=>{e.preventDefault();put(n)});pad.appendChild(b)}
 
 // samling
 const LV=[...new Set(P.map(p=>p.n))];
 const cBody=$("#cBody"),tiles=[];
 LV.forEach(l=>{const h=document.createElement("h2");h.textContent=l;cBody.appendChild(h);const w=document.createElement("div");w.className="tiles";cBody.appendChild(w);
- P.forEach((p,k)=>{if(p.n!==l)return;const t=document.createElement("button");t.className="tile";t.innerHTML="<canvas width=90 height=90></canvas><span>"+String(k+1).padStart(2,"0")+"</span>";t.addEventListener("click",()=>{S.cur=k;sel=-1;checking=false;$("#coll").classList.remove("open");render();save()});w.appendChild(t);tiles[k]=t})});
+ P.forEach((p,k)=>{if(p.n!==l)return;const t=document.createElement("button");t.className="tile";t.innerHTML="<canvas width=90 height=90></canvas><span>"+String(k+1).padStart(2,"0")+"</span>";t.addEventListener("click",()=>{S.cur=k;sel=-1;$("#coll").classList.remove("open");render();save()});w.appendChild(t);tiles[k]=t})});
 const cs=()=>getComputedStyle(document.documentElement);
 function pat(x,X,Y,n){
  if(n==1)[1,5,9].forEach(k=>x.fillRect(X,Y+k,10,1));
@@ -156,32 +150,26 @@ function drawTile(k){
 function drawAll(){P.forEach((_,k)=>drawTile(k))}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>setTimeout(drawAll,50));
 
-function conflicts(v){const bad=new Set;const grp=[];for(let k=0;k<9;k++){grp.push([...Array(9)].map((_,j)=>k*9+j));grp.push([...Array(9)].map((_,j)=>j*9+k));grp.push([...Array(9)].map((_,j)=>(Math.floor(k/3)*3+Math.floor(j/3))*9+(k%3)*3+j%3))}
-for(const g of grp){const seen={};for(const i of g){const x=v[i];if(!x)continue;(seen[x]=seen[x]||[]).push(i)}for(const x in seen)if(seen[x].length>1)seen[x].forEach(i=>bad.add(i))}return bad}
-
 function render(){
- const g=G(),sol=PZ().s,bad=conflicts(g.v);
- const sv=sel>=0?g.v[sel]:0,sr=Math.floor(sel/9),sc=sel%9;
+ const g=G();
+ const sv=sel>=0?g.v[sel]:0;
  [...board.children].forEach((el,i)=>{
   const r=Math.floor(i/9),c=i%9,v=g.v[i];
   let cls="c r"+c+" b"+r;
   if(v)cls+=" d"+v+(given(i)?" g":" u");
-  if(sel>=0&&!g.done){if(i===sel)cls+=" sel";else if(!v&&(r===sr||c===sc||(Math.floor(r/3)===Math.floor(sr/3)&&Math.floor(c/3)===Math.floor(sc/3))))cls+=" peer";if(sv&&v===sv&&i!==sel)cls+=" same";else if(sv&&v&&i!==sel)cls+=" dim"}
-  if(bad.has(i)&&!given(i))cls+=" bad";
-  if(checking&&v&&!given(i)&&String(v)!==sol[i])cls+=" wrong";
+  if(sel>=0&&!g.done){if(i===sel)cls+=" sel";else if(sv&&v===sv)cls+=" same"}
   el.className=cls;
   if(v)el.textContent=v;
   else if(g.m[i]){let h="<div class=n>";for(let n=1;n<=9;n++)h+=((g.m[i]>>n)&1?"<i class=d"+n+">"+n+"</i>":"<i></i>");el.innerHTML=h+"</div>"}
   else el.textContent="";
  });
  board.classList.toggle("won",g.done);$("#app").classList.toggle("won",g.done);
- const cnt=Array(10).fill(0);g.v.forEach(x=>cnt[x]++);
- [...pad.children].forEach(b=>{const n=+b.dataset.n;b.classList.toggle("full",cnt[n]>=9);b.style.setProperty("--p",Math.min(cnt[n],9)/9);b.querySelector("small").textContent=cnt[n]>=9?"":9-cnt[n]});
  tiles.forEach((t,k)=>t.classList.toggle("cur",k===S.cur));
  tiles.forEach((t,k)=>t.classList.toggle("done",S.g[k].done));
  drawTile(S.cur);
  $("#cProg").textContent=S.g.filter(x=>x.done).length+" av "+P.length+" klara";
  $("#bNote").classList.toggle("on",note);
+ $("#tip").textContent=(tipCell>=0&&tipCell===sel)?tipText:"Kör du fast? Tryck på Tips.";
  $("#infoA").textContent=PZ().n+" "+String(S.cur+1).padStart(2,"0");
  $("#infoB").textContent=PZ().c+" siffror";
  $("#timer").textContent=fmt(g.t);
@@ -189,8 +177,7 @@ function render(){
 
 function put(n){
  const g=G();if(sel<0||given(sel)||g.done)return;
- g.h.push([sel,g.v[sel],g.m[sel]]);if(g.h.length>200)g.h.shift();
- checking=false;
+ g.h.push([sel,g.v[sel],g.m[sel]]);if(g.h.length>200)g.h.shift();tipCell=-1;
  if(note&&!g.v[sel]){g.m[sel]^=(1<<n)}
  else{if(g.v[sel]===n){g.v[sel]=0}else{g.v[sel]=n;g.m[sel]=0;
   const r=Math.floor(sel/9),c=sel%9;for(let i=0;i<81;i++){const ir=Math.floor(i/9),ic=i%9;if(ir===r||ic===c||(Math.floor(ir/3)===Math.floor(r/3)&&Math.floor(ic/3)===Math.floor(c/3)))g.m[i]&=~(1<<n)}}}
@@ -202,15 +189,20 @@ function win(){$("#wTime").textContent="Nr "+(S.cur+1)+" · "+PZ().n+" · "+fmt(
 $("#open").onclick=()=>$("#coll").classList.add("open");
 $("#close").onclick=()=>$("#coll").classList.remove("open");
 $("#bNote").onclick=()=>{note=!note;render()};
-$("#bUndo").onclick=()=>{const g=G();const h=g.h.pop();if(!h||g.done)return;g.v[h[0]]=h[1];g.m[h[0]]=h[2];sel=h[0];checking=false;render();save()};
+$("#bUndo").onclick=()=>{const g=G();const h=g.h.pop();if(!h||g.done)return;g.v[h[0]]=h[1];g.m[h[0]]=h[2];sel=h[0];tipCell=-1;render();save()};
+function cand(g,i){const r=Math.floor(i/9),c=i%9,u=new Set;for(let k=0;k<9;k++){u.add(g.v[r*9+k]);u.add(g.v[k*9+c])}const br=r-r%3,bc=c-c%3;for(let a=0;a<3;a++)for(let b=0;b<3;b++)u.add(g.v[(br+a)*9+bc+b]);const o=[];for(let n=1;n<=9;n++)if(!u.has(n))o.push(n);return o}
+function findTip(g){const sol=PZ().s,empty=[];for(let i=0;i<81;i++)if(!g.v[i])empty.push(i);
+ for(const i of empty){const c=cand(g,i);if(c.length===1&&String(c[0])===sol[i])return[i,"Här passar bara en siffra. Titta på raden, kolumnen och rutan."]}
+ const units=[];for(let k=0;k<9;k++){units.push(["raden",[...Array(9)].map((_,j)=>k*9+j)]);units.push(["kolumnen",[...Array(9)].map((_,j)=>j*9+k)]);units.push(["rutan",[...Array(9)].map((_,j)=>(Math.floor(k/3)*3+Math.floor(j/3))*9+(k%3)*3+j%3)])}
+ for(const[nm,cells]of units)for(let n=1;n<=9;n++){if(cells.some(i=>g.v[i]===n))continue;const ok=cells.filter(i=>!g.v[i]&&cand(g,i).includes(n));if(ok.length===1&&String(n)===sol[ok[0]])return[ok[0],"I "+nm+" finns en siffra som bara kan stå på ett ställe. Det är här."]}
+ const w=g.v.findIndex((x,k)=>x&&!given(k)&&String(x)!==sol[k]);if(w>=0)return[w,"Något är fel här. Prova en annan siffra."];
+ if(empty.length)return[empty[0],"Det här är svårt. Prova den här rutan."];return null}
 $("#bHint").onclick=()=>{const g=G();if(g.done)return;
- const sol=PZ().s;let i=sel;
- if(i<0||given(i)||String(g.v[i])===sol[i]){i=g.v.findIndex((x,k)=>!given(k)&&String(x)!==sol[k])}
- if(i<0)return;sel=i;g.h.push([i,g.v[i],g.m[i]]);g.v[i]=+sol[i];g.m[i]=0;checking=false;after()};
-$("#bCheck").onclick=()=>{if(G().done)return;checking=true;render();setTimeout(()=>{checking=false;render()},2500)};
+ if(tipCell>=0&&sel===tipCell){const i=tipCell;g.h.push([i,g.v[i],g.m[i]]);g.v[i]=+PZ().s[i];g.m[i]=0;tipCell=-1;after();return}
+ const t=findTip(g);if(!t)return;sel=t[0];tipCell=t[0];tipText=t[1]+" Tryck Tips igen för svaret.";render()};
 $("#wAgain").onclick=()=>{const g=G();Object.assign(g,fresh(PZ()));sel=-1;render();save()};
 $("#wNext").onclick=()=>{S.cur=(S.cur+1)%P.length;sel=-1;render();save()};
-addEventListener("keydown",e=>{if(e.key==="Escape")$("#coll").classList.remove("open");else if(e.key>="1"&&e.key<="9")put(+e.key);else if(e.key==="Backspace"||e.key==="Delete"){const g=G();if(sel<0||given(sel)||g.done)return;g.h.push([sel,g.v[sel],g.m[sel]]);g.v[sel]=0;g.m[sel]=0;checking=false;render();save()}else if(e.key.startsWith("Arrow")&&sel>=0){const d={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];const n=sel+d;if(n>=0&&n<81&&!(e.key==="ArrowLeft"&&sel%9===0)&&!(e.key==="ArrowRight"&&sel%9===8)){sel=n;render()}}});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#coll").classList.remove("open");else if(e.key>="1"&&e.key<="9")put(+e.key);else if(e.key==="Backspace"||e.key==="Delete"){const g=G();if(sel<0||given(sel)||g.done)return;g.h.push([sel,g.v[sel],g.m[sel]]);g.v[sel]=0;g.m[sel]=0;render();save()}else if(e.key.startsWith("Arrow")&&sel>=0){const d={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];const n=sel+d;if(n>=0&&n<81&&!(e.key==="ArrowLeft"&&sel%9===0)&&!(e.key==="ArrowRight"&&sel%9===8)){sel=n;render()}}});
 setInterval(()=>{const g=G();if(!g.done&&!document.hidden){g.t++;$("#timer").textContent=fmt(g.t);if(g.t%5===0)save()}},1000);
 document.addEventListener("dblclick",e=>e.preventDefault());
 drawAll();render();
