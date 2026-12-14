@@ -55,11 +55,16 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 #tip:empty{display:none}
 #tip{flex:none;min-height:56px;padding:12px 14px 14px;font-size:13px;line-height:1.55;letter-spacing:.01em}
 #tools button{font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:18px 0;border:1px solid var(--ink);border-radius:0;transition:background .1s,color .1s}
-#tools button{position:relative;overflow:hidden}
-#bClear.hold::before{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;animation:fill 1.5s linear forwards;z-index:-1}
-#bClear.hold{color:var(--bg);isolation:isolate}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #tools button.on,#tools button:active{background:var(--ink);color:var(--bg)}
+#ask{position:fixed;inset:0;z-index:9;background:rgba(255,255,255,.9);display:none;align-items:flex-start;justify-content:center}
+#ask.open{display:flex}
+#ask .box{width:100%;margin-top:22dvh;background:var(--bg);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#ask p{padding:18px 14px 12px;font-size:15px;line-height:1.5}
+#ask input{display:block;width:calc(100% - 28px);margin:0 14px 18px;padding:14px;font:inherit;font-size:20px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);outline:0;user-select:text;-webkit-user-select:text}
+#ask .row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+#ask .row button{padding:18px 0;font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+#ask .row button+button{border-left:1px solid var(--ink)}
+#ask .row button:disabled{opacity:.25}
 #win{display:none;flex:1;flex-direction:column;justify-content:space-between;min-height:0}
 #win h1{padding:14px 14px 0;font-size:clamp(60px,24vw,170px);line-height:.9;font-weight:500;letter-spacing:-.06em}
 #win p{padding:0 14px;font-weight:600;font-size:14px}
@@ -110,6 +115,7 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
   <div id="tools"><button id="bNote">Anteckn.</button><button id="bUndo">Ångra</button><button id="bHint">Tips</button><button id="bClear">Rensa</button></div>
   <div id="tip"></div>
   <div id="win"><div><h1>KLAR</h1><p id="wTime"></p></div><div class="row"><button id="wAgain">Spela om</button><button id="wNext">Nästa</button></div></div>
+  <div id="ask"><div class="box"><p>Skriv <b>ja</b> för att rensa hela sudokut.</p><input id="askIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Skriv ja"><div class="row"><button id="askNo">Avbryt</button><button id="askOk" disabled>Rensa</button></div></div></div>
   <section id="coll" aria-label="Samling"><div class="top"><div>Samling<small id="cProg"></small></div><button id="close">Stäng</button></div><div id="cBody"></div></section>
  </div>
 </div>
@@ -212,12 +218,13 @@ function findTip(g){const sol=PZ().s,empty=[];for(let i=0;i<81;i++)if(!g.v[i])em
 $("#bHint").onclick=()=>{const g=G();if(g.done)return;
  if(tipCell>=0&&sel===tipCell){const i=tipCell;g.h.push([i,g.v[i],g.m[i]]);g.v[i]=+PZ().s[i];g.m[i]=0;tipCell=-1;after();return}
  const t=findTip(g);if(!t)return;sel=t[0];tipCell=t[0];tipText=t[1]+" Tryck Tips igen för svaret.";render()};
-let clrT,clrH;{const b=$("#bClear");
-const stop=()=>{clearTimeout(clrT);b.classList.remove("hold")};
-b.addEventListener("pointerdown",e=>{const g=G();if(g.done)return;e.preventDefault();clearTimeout(clrH);b.textContent="Håll inne";b.classList.add("hold");
- clrT=setTimeout(()=>{b.classList.remove("hold");const g=G();g.v=PZ().p.split("").map(Number);g.m=Array(81).fill(0);g.h=[];sel=-1;tipCell=-1;b.textContent="Rensa";render();save()},1500)});
-["pointerup","pointerleave","pointercancel"].forEach(t=>b.addEventListener(t,()=>{if(!b.classList.contains("hold"))return;stop();clrH=setTimeout(()=>b.textContent="Rensa",1200)}));
-b.addEventListener("contextmenu",e=>e.preventDefault())}
+{const a=$("#ask"),inp=$("#askIn"),ok=$("#askOk");
+const close=()=>{a.classList.remove("open");inp.value="";ok.disabled=true;inp.blur()};
+$("#bClear").onclick=()=>{if(G().done)return;a.classList.add("open");inp.value="";ok.disabled=true;setTimeout(()=>inp.focus(),50)};
+inp.oninput=()=>{ok.disabled=inp.value.trim().toLowerCase()!=="ja"};
+$("#askNo").onclick=close;
+ok.onclick=()=>{if(ok.disabled)return;const g=G();g.v=PZ().p.split("").map(Number);g.m=Array(81).fill(0);g.h=[];sel=-1;tipCell=-1;close();render();save()};
+inp.onkeydown=e=>{if(e.key==="Enter")ok.click()}}
 $("#wAgain").onclick=()=>{const g=G();Object.assign(g,fresh(PZ()));sel=-1;render();save()};
 $("#wNext").onclick=()=>{S.cur=(S.cur+1)%P.length;sel=-1;render();save()};
 addEventListener("keydown",e=>{if(e.key==="Escape")$("#coll").classList.remove("open");else if(e.key>="1"&&e.key<="9")put(+e.key);else if(e.key==="Backspace"||e.key==="Delete"){const g=G();if(sel<0||given(sel)||g.done)return;g.h.push([sel,g.v[sel],g.m[sel]]);g.v[sel]=0;g.m[sel]=0;render();save()}else if(e.key.startsWith("Arrow")&&sel>=0){const d={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];const n=sel+d;if(n>=0&&n<81&&!(e.key==="ArrowLeft"&&sel%9===0)&&!(e.key==="ArrowRight"&&sel%9===8)){sel=n;render()}}});
