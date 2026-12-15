@@ -33,8 +33,8 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 #info{display:flex;flex-direction:column;justify-content:center;padding-left:14px;font-weight:600;font-size:15px;letter-spacing:-.01em;border-right:1px solid var(--ink)}
 #info small{margin-top:3px;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 #timer{display:flex;align-items:center;justify-content:center;min-width:84px;padding:0 14px;font-variant-numeric:tabular-nums;font-weight:500;font-size:18px}
-#boardwrap{flex:none;display:flex;justify-content:center}
-#board{--s:min(100vw,calc(100dvh - 290px));width:var(--s);height:var(--s);min-width:min(100vw,300px);display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);font-size:calc(var(--s)/9*.56)}
+#boardwrap{flex:none;display:flex;justify-content:center;padding:14px 0}
+#board{--s:min(calc(100vw - 32px),calc(100dvh - 322px));width:var(--s);height:var(--s);min-width:min(calc(100vw - 32px),300px);border:2px solid var(--ink);box-sizing:content-box;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);font-size:calc(var(--s)/9*.44)}
 .c{position:relative;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:500;line-height:1;font-family:var(--mono);background:var(--bg);color:var(--ink)}
 .c.r2,.c.r5{border-right:2px solid var(--ink)}
 .c.b2,.c.b5{border-bottom:2px solid var(--ink)}
@@ -52,7 +52,7 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 #pad button{display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:0;transition:background .1s,color .1s}
 #pad button.er b{font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 #pad button:active{background:var(--ink);color:var(--bg)}
-#pad b{font-size:clamp(30px,9vw,44px);font-weight:300;line-height:1}
+#pad b{font-size:clamp(24px,7vw,34px);font-weight:300;line-height:1}
 #tools{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 14px 0}
 #tip:empty{display:none}
 #tip{flex:none;min-height:56px;padding:12px 14px 14px;font-size:13px;line-height:1.55;letter-spacing:.01em}
@@ -88,8 +88,6 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
 .tile.cur{box-shadow:inset 0 0 0 2px var(--ink)}
 .tile.done span::after{content:" ·"}
 @media(min-width:700px){
- #board{border:2px solid var(--ink);box-sizing:content-box}
- #boardwrap{padding:14px 0}
  .tiles{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
  .tile{padding:10px 10px 6px;font-size:13px}
  #coll .top div{padding:18px;font-size:22px}
@@ -103,7 +101,7 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
  #side{grid-column:2;grid-row:2;border-top:0;border-left:2px solid var(--ink);overflow:auto}
  #pad{flex:1;margin:18px 18px 0;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr) 76px;gap:10px}
  #pad button{min-height:64px}
- #pad b{font-size:clamp(34px,5.4vw,60px)}
+ #pad b{font-size:clamp(28px,4.2vw,46px)}
  #pad button.er{grid-column:1/-1}
  #pad button.er b{font-size:15px}
  #tools{margin:10px 18px 0;gap:10px}
@@ -112,7 +110,7 @@ header{flex:none;height:52px;display:grid;grid-template-columns:auto 1fr auto;al
  #win{min-height:200px}
 }
 @media(min-width:700px) and (orientation:portrait){
- #board{--s:min(86vw,calc(100dvh - 330px))}
+ #board{--s:min(86vw,calc(100dvh - 360px))}
  #pad{margin:18px 18px 0;gap:10px}
  #tools{margin:10px 18px 0;gap:10px}
  #tools button{padding:22px 0;font-size:13px}
